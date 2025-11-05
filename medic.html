@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Medical Products Showcase</title>
+  <style>
+    :root{
+      --bg:#f4f7fb; --card:#ffffff; --muted:#6b7280; --accent:#0ea5a3;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial; margin:0; background:linear-gradient(180deg,var(--bg),#eef3f8); color:#0f172a}
+    header{padding:28px 32px; display:flex; align-items:center; gap:16px}
+    header h1{margin:0; font-size:20px}
+    .container{max-width:1200px; margin:0 auto; padding:0 20px 60px}
+
+    /* Grid */
+    .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:20px}
+
+    /* Card base */
+    .card{background:var(--card); border-radius:12px; box-shadow:0 6px 18px rgba(10,20,40,0.08); overflow:hidden; position:relative; transition:transform .28s ease, box-shadow .28s ease}
+    .card:focus-within{outline:3px solid rgba(14,165,163,0.12)}
+
+    .media{height:160px; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative}
+    .media img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease}
+
+    .content{padding:14px}
+    .title{font-weight:600; font-size:15px; margin-bottom:6px}
+    .desc{color:var(--muted); font-size:13px; margin-bottom:10px}
+    .meta{display:flex; justify-content:space-between; align-items:center}
+    .price{font-weight:700}
+    .btn{background:var(--accent); color:white; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:600}
+
+    /* Different hover styles per flavor */
+    /* 1 - scale & lift */
+    .hover-scale:hover, .hover-scale:focus-within{transform:translateY(-8px) scale(1.02); box-shadow:0 18px 38px rgba(10,20,40,0.12)}
+
+    /* 2 - reveal overlay from bottom */
+    .hover-reveal .overlay{position:absolute; left:0; right:0; bottom:0; background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,0.45)); color:white; padding:12px; transform:translateY(100%); transition:transform .36s ease}
+    .hover-reveal:hover .overlay, .hover-reveal:focus-within .overlay{transform:translateY(0)}
+
+    /* 3 - rotate image and show details */
+    .hover-rotate .media img{transition:transform .6s cubic-bezier(.2,.9,.3,1)}
+    .hover-rotate:hover .media img{transform:rotate(-3deg) scale(1.06)}
+
+    /* 4 - flip card */
+    .hover-flip{perspective:1200px}
+    .hover-flip .flip-inner{transition:transform .6s; transform-style:preserve-3d; position:relative}
+    .hover-flip .front, .hover-flip .back{backface-visibility:hidden; position:relative; border-radius:12px}
+    .hover-flip .back{position:absolute; inset:0; padding:18px; background:linear-gradient(180deg,#ffffff,#f8fafc); transform:rotateY(180deg)}
+    .hover-flip:hover .flip-inner, .hover-flip:focus-within .flip-inner{transform:rotateY(180deg)}
+
+    /* 5 - glassy blur + glow */
+    .hover-glow .media::after{content:'';position:absolute; inset:8px; border-radius:8px; pointer-events:none; transition:opacity .35s}
+    .hover-glow:hover{box-shadow:0 24px 48px rgba(14,165,163,0.12)}
+    .hover-glow:hover .media::after{background:linear-gradient(90deg, rgba(14,165,163,0.12), rgba(59,130,246,0.06)); opacity:1}
+
+    /* 6 - slide-in action buttons */
+    .hover-actions .actions{position:absolute; top:8px; right:8px; display:flex; gap:8px; transform:translateY(-8px) scale(.9); opacity:0; transition:all .28s}
+    .hover-actions:hover .actions, .hover-actions:focus-within .actions{transform:translateY(0) scale(1); opacity:1}
+    .action-btn{background:var(--glass); border-radius:8px; padding:6px; border:1px solid rgba(15,23,42,0.04); cursor:pointer}
+
+    /* 7 - slide up details on hover */
+    .hover-slide .details{height:0; overflow:hidden; transition:height .36s ease}
+    .hover-slide:hover .details, .hover-slide:focus-within .details{height:64px}
+
+    /* small responsive tweaks */
+    @media (max-width:640px){ .media{height:140px} }
+
+    /* accessibility helpers */
+    .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#06b6d4,#3b82f6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700">MD</div>
+    <div>
+      <h1>Medical Products Showcase</h1>
+      <div style="color:var(--muted); font-size:13px">Hover each product — each card has a different hover interaction.</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid" aria-label="Medical products grid">
+
+      <!-- Card 1: Scale & lift -->
+      <article class="card hover-scale" tabindex="0" aria-labelledby="p1">
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1582719478177-6d2f9b9f4d6f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Box of surgical masks" />
+        </div>
+        <div class="content">
+          <div id="p1" class="title">Surgical Masks (Box)</div>
+          <div class="desc">Pack of 50 high-filtration surgical masks. Comfortable ear loops.</div>
+          <div class="meta">
+            <div class="price">₹299</div>
+            <button class="btn">Buy</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Reveal overlay from bottom -->
+      <article class="card hover-reveal" tabindex="0" aria-labelledby="p2">
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1580281657529-8b2b9f8e5f14?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Pulse oximeter on finger" />
+          <div class="overlay">
+            <div style="font-weight:700">Pulse Oximeter</div>
+            <div style="font-size:13px">SpO2 & heart rate — compact and battery-powered.</div>
+          </div>
+        </div>
+        <div class="content">
+          <div id="p2" class="title">Pulse Oximeter</div>
+          <div class="desc">Portable and easy-to-read display. Great for travel.</div>
+          <div class="meta">
+            <div class="price">₹899</div>
+            <button class="btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Rotate image effect -->
+      <article class="card hover-rotate" tabindex="0" aria-labelledby="p3">
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1585396152195-7d1f2f2b1e6b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Stethoscope on a notebook" />
+        </div>
+        <div class="content">
+          <div id="p3" class="title">Classic Stethoscope</div>
+          <div class="desc">Acoustic stethoscope for general examinations.</div>
+          <div class="meta">
+            <div class="price">₹1,250</div>
+            <button class="btn">View</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: Flip card to show back information -->
+      <article class="card hover-flip" tabindex="0" aria-labelledby="p4">
+        <div class="flip-inner" style="min-height:260px;">
+          <div class="front">
+            <div class="media">
+              <img src="https://images.unsplash.com/photo-1580281657529-8b2b9f8e5f14?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Insulin pen image" />
+            </div>
+            <div class="content">
+              <div id="p4" class="title">Insulin Pen</div>
+              <div class="desc">User-friendly dosing pen for diabetes care.</div>
+              <div class="meta">
+                <div class="price">₹2,499</div>
+                <button class="btn">Buy</button>
+              </div>
+            </div>
+          </div>
+          <div class="back">
+            <h3 style="margin-top:6px">Key Specs</h3>
+            <ul style="margin:8px 0 12px 18px;color:var(--muted)">
+              <li>0.5 - 1.0 unit increments</li>
+              <li>Storage: 2–8°C (unopened)</li>
+              <li>Includes pen needles</li>
+            </ul>
+            <div style="display:flex; gap:8px; align-items:center">
+              <button class="btn">Add to cart</button>
+              <button class="action-btn" style="padding:8px 10px">Compare</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5: Glassy glow effect -->
+      <article class="card hover-glow" tabindex="0" aria-labelledby="p5">
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1582719478177-6d2f9b9f4d6f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Hand sanitizer bottle" />
+        </div>
+        <div class="content">
+          <div id="p5" class="title">Hand Sanitizer (500ml)</div>
+          <div class="desc">Alcohol-based sanitizer with moisturizing glycerin.</div>
+          <div class="meta">
+            <div class="price">₹249</div>
+            <button class="btn">Buy now</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6: Slide-in action buttons -->
+      <article class="card hover-actions" tabindex="0" aria-labelledby="p6">
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1580281657529-8b2b9f8e5f14?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Thermometer close up" />
+          <div class="actions">
+            <button class="action-btn" aria-label="Quick view">🔍</button>
+            <button class="action-btn" aria-label="Add to wishlist">♡</button>
+          </div>
+        </div>
+        <div class="content">
+          <div id="p6" class="title">Digital Thermometer</div>
+          <div class="desc">Fast-read digital thermometer with fever alarm.</div>
+          <div class="meta">
+            <div class="price">₹399</div>
+            <button class="btn">Add</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 7: Slide up details area -->
+      <article class="card hover-slide" tabindex="0" aria-labelledby="p7">
+        <div class="media">
+          <img src="https://images.unsplash.com/photo-1585396152195-7d1f2f2b1e6b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Box of syringes" />
+        </div>
+        <div class="content">
+          <div id="p7" class="title">Sterile Syringes (Pack)</div>
+          <div class="desc">Single-use, individually packed, multiple sizes available.</div>
+          <div class="details" style="color:var(--muted); font-size:13px">Contains 25 sterile syringes. Latex-free. For single patient use only.</div>
+          <div class="meta" style="margin-top:8px">
+            <div class="price">₹149</div>
+            <button class="btn">Order</button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <footer style="margin-top:28px; text-align:center; color:var(--muted); font-size:13px">
+      Tip: Use Tab to focus cards (keyboard-accessible) and Enter to activate buttons.
+    </footer>
+  </main>
+
+  <script>
+    // Small JS snippets to support keyboard activation on cards
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('keydown', e => {
+        if(e.key === 'Enter'){
+          const btn = card.querySelector('button');
+          if(btn) btn.click();
+        }
+      })
+    });
+
+    // Polyfill-ish: replace sample unsplash query images with nicer placeholders if blocked
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', () => {
+        img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="100%" height="100%" fill="#e6eef7"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#6b7280">Image unavailable</text></svg>');
+      });
+    });
+  </script>
+</body>
+</html>
